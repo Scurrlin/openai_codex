@@ -10,7 +10,8 @@ const openai = new OpenAI({
 });
 
 const app = express();
-app.use(cors());
+// Only pages served from this machine may call the API and spend the key's credit
+app.use(cors({ origin: /^http:\/\/localhost(:\d+)?$/ }));
 app.use(express.json());
 
 app.get('/', async (req, res) => {
@@ -23,22 +24,20 @@ app.post('/', async (req, res) => {
   try {
     const prompt = req.body.prompt;
 
-    const response = await openai.completions.create({
-      model: 'gpt-3.5-turbo-instruct',
-      prompt: `${prompt}`,
-      temperature: 0,
-      max_tokens: 3000,
-      top_p: 1,
-      frequency_penalty: 0.5,
-      presence_penalty: 0,
+    const response = await openai.responses.create({
+      model: 'gpt-5.6-terra',
+      input: `${prompt}`,
+      reasoning: { effort: 'none' },
+      max_output_tokens: 3000,
     });
 
     res.status(200).send({
-      bot: response.choices[0].text,
+      bot: response.output_text,
     });
   } catch (error) {
     console.log(error);
-    res.status(500).send({ error });
+    // OpenAI's own message can repeat part of the API key, so it stays in this log
+    res.status(500).send({ error: 'The request to OpenAI failed. See the server log.' });
   }
 });
 

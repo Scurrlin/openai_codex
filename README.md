@@ -1,5 +1,5 @@
 # Codex
-An AI powered chatbot to help answer your coding questions.
+An AI powered chatbot to help answer your coding questions. This project was last updated in December 2026 and is no longer maintained.
 
 <p align="center">
   <kbd>
@@ -11,4 +11,4 @@ An AI powered chatbot to help answer your coding questions.
 * HTML
 * CSS
 * JavaScript
-* OpenAI's GPT-3.5
+* OpenAI's GPT 5.6
