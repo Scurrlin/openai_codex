@@ -11,4 +11,4 @@ An AI powered chatbot to help answer your coding questions. This project was las
 * HTML
 * CSS
 * JavaScript
-* OpenAI's GPT 5.6
+* OpenAI's GPT-5.6
