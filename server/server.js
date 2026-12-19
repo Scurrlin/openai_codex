@@ -25,7 +25,7 @@ app.post('/', async (req, res) => {
     const prompt = req.body.prompt;
 
     const response = await openai.responses.create({
-      model: 'gpt-5.6-terra',
+      model: 'gpt-6-luna',
       input: `${prompt}`,
       reasoning: { effort: 'none' },
       max_output_tokens: 3000,
